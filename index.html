@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOTNotebook — Free Block Workspace by Ridvvann Abdi</title>
+<meta name="description" content="NOTNotebook is a free block-based workspace for notes, docs, tasks and databases. Built by Ridvvann Abdi.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111111'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='Georgia'>N</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <!-- Sidebar -->
+  <aside id="sidebar" aria-label="Workspace sidebar">
+    <div class="ws-header">
+      <button id="wsSwitcher" class="ws-switcher" aria-label="Workspace switcher">
+        <span class="ws-avatar">R</span>
+        <span class="ws-name">Ridvvann's Workspace</span>
+        <span class="ws-chev">⌄</span>
+      </button>
+      <button id="collapseSidebar" class="icon-btn" aria-label="Collapse sidebar" title="Collapse sidebar">«</button>
+    </div>
+    <div id="wsMenu" class="popover hidden" role="menu">
+      <div class="ws-menu-head"><span class="ws-avatar lg">R</span><div><strong>Ridvvann's Workspace</strong><small>Free Plan · NOTNotebook</small></div></div>
+      <button class="menu-item" id="wsMenuSettings"><span class="mi">⚙</span>Settings &amp; members</button>
+      <button class="menu-item" id="wsMenuExport"><span class="mi">↓</span>Export current page</button>
+      <a class="menu-item" href="https://portfolio.geessitech.xyz/" target="_blank" rel="noopener"><span class="mi">◎</span>Ridvvann's portfolio</a>
+    </div>
+
+    <nav class="side-nav">
+      <button id="searchBtn" class="side-item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>Search <kbd>Ctrl K</kbd></button>
+      <button id="homeBtn" class="side-item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/></svg>Home</button>
+      <button id="inboxBtn" class="side-item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 5h14l1 8v6H4v-6Z"/></svg>Inbox <span class="badge" id="inboxBadge">3</span></button>
+    </nav>
+
+    <div class="side-section" id="favSection">
+      <div class="side-label">Favorites</div>
+      <div id="favList"></div>
+    </div>
+
+    <div class="side-section grow">
+      <div class="side-label">Private
+        <button id="addRootPage" class="mini-btn" aria-label="Add page" title="Add a page">＋</button>
+      </div>
+      <div id="pageTree" role="tree" aria-label="Pages"></div>
+    </div>
+
+    <div class="side-bottom">
+      <button id="templatesBtn" class="side-item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Templates</button>
+      <button id="trashBtn" class="side-item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2m-8 0 1 13h8l1-13"/></svg>Trash <span class="badge hidden" id="trashBadge">0</span></button>
+      <button id="themeBtn" class="side-item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg><span id="themeLabel">Dark mode</span></button>
+      <button id="newPageBtn" class="new-page-btn"><span class="plus-circle">+</span>New page</button>
+      <div class="side-credit">NOTNotebook by <a href="https://portfolio.geessitech.xyz/" target="_blank" rel="noopener">Ridvvann Abdi</a><br>Full-Stack Developer &amp; Certified AI Engineer</div>
+    </div>
+  </aside>
+  <div id="scrim" class="hidden"></div>
+
+  <!-- Main -->
+  <main id="main">
+    <header id="topbar">
+      <button id="hamburger" class="icon-btn" aria-label="Open sidebar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div id="breadcrumb" aria-label="Breadcrumb"></div>
+      <div class="top-actions">
+        <span id="editedLabel" class="edited"></span>
+        <button id="shareBtn" class="top-btn">Share</button>
+        <button id="favBtn" class="icon-btn" aria-label="Toggle favorite" title="Favorite">☆</button>
+        <button id="exportBtn" class="icon-btn" aria-label="Export as Markdown" title="Export Markdown"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg></button>
+        <button id="pageMenuBtn" class="icon-btn" aria-label="Page options" title="More">•••</button>
+      </div>
+      <div id="pageMenu" class="popover hidden right" role="menu">
+        <button class="menu-item" id="pmDuplicate"><span class="mi">⧉</span>Duplicate page</button>
+        <button class="menu-item" id="pmSubpage"><span class="mi">+</span>Add subpage</button>
+        <button class="menu-item" id="pmCopyLink"><span class="mi">⛓</span>Copy page link</button>
+        <button class="menu-item" id="pmExport"><span class="mi">↓</span>Export Markdown</button>
+        <button class="menu-item danger" id="pmDelete"><span class="mi">🗑</span>Move to Trash</button>
+      </div>
+    </header>
+
+    <div id="pageScroll">
+      <div id="cover" class="hidden"><div class="cover-actions"><button id="changeCoverBtn" class="cover-btn">Change cover</button><button id="repositionCoverBtn" class="cover-btn">Reposition</button></div></div>
+      <article id="page">
+        <div id="pageHead">
+          <button id="pageIcon" aria-label="Change page icon" title="Change icon">📄</button>
+          <div class="head-actions">
+            <button id="addIconBtn" class="ghost-btn">☺ Add icon</button>
+            <button id="addCoverBtn" class="ghost-btn">▦ Add cover</button>
+          </div>
+          <div id="emojiPicker" class="popover hidden" role="dialog" aria-label="Emoji picker"></div>
+          <div id="coverPicker" class="popover hidden" role="dialog" aria-label="Cover picker"></div>
+        </div>
+        <h1 id="pageTitle" contenteditable="true" spellcheck="true" aria-label="Page title" data-placeholder="Untitled"></h1>
+        <div id="properties"></div>
+        <div id="blocks" aria-label="Page content"></div>
+        <div id="database"></div>
+        <button id="addBlockBtn" class="add-block">＋ Click to add a block, or type <kbd>/</kbd> for commands</button>
+        <footer id="pageFooter"><span id="wordCount"></span><span>NOTNotebook · Your data stays in your browser</span></footer>
+      </article>
+    </div>
+  </main>
+</div>
+
+<!-- Search modal -->
+<div id="searchModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Quick search">
+  <div class="modal-card search-card">
+    <svg class="ico search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="searchInput" type="text" placeholder="Search or jump to…" aria-label="Search pages">
+    <div id="searchResults"></div>
+    <div class="modal-foot"><kbd>↑↓</kbd> navigate <kbd>Enter</kbd> open <kbd>Esc</kbd> close</div>
+  </div>
+</div>
+
+<!-- Templates modal -->
+<div id="templatesModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Templates">
+  <div class="modal-card">
+    <div class="modal-head"><h2>Templates</h2><button class="icon-btn close-modal" data-close="templatesModal" aria-label="Close templates">✕</button></div>
+    <p class="muted">Start from a real, pre-filled page — then make it yours.</p>
+    <div id="templateGrid"></div>
+  </div>
+</div>
+
+<!-- Trash modal -->
+<div id="trashModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Trash">
+  <div class="modal-card">
+    <div class="modal-head"><h2>Trash</h2><button class="icon-btn close-modal" data-close="trashModal" aria-label="Close trash">✕</button></div>
+    <div id="trashList"></div>
+  </div>
+</div>
+
+<!-- Inbox modal -->
+<div id="inboxModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Inbox">
+  <div class="modal-card">
+    <div class="modal-head"><h2>Inbox</h2><button class="icon-btn close-modal" data-close="inboxModal" aria-label="Close inbox">✕</button></div>
+    <div id="inboxList"></div>
+  </div>
+</div>
+
+<!-- Share modal -->
+<div id="shareModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Share page">
+  <div class="modal-card">
+    <div class="modal-head"><h2>Share this page</h2><button class="icon-btn close-modal" data-close="shareModal" aria-label="Close share">✕</button></div>
+    <p class="muted">NOTNotebook is local-first: your pages live in this browser. Share by exporting Markdown, or copy this page link for your own reference.</p>
+    <div class="share-row"><input id="shareLink" readonly aria-label="Page link"><button id="copyShareBtn" class="primary-btn">Copy</button></div>
+    <button id="shareExportBtn" class="ghost-btn wide">↓ Export as Markdown instead</button>
+  </div>
+</div>
+
+<div id="slashMenu" class="hidden" role="listbox" aria-label="Block commands"></div>
+<div id="blockMenu" class="popover hidden" role="menu"></div>
+<div id="toast" class="hidden" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
